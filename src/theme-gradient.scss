@@ -1,0 +1,69 @@
+:root {
+  --violet: #7039FF;
+  --sky: #4EB0FF;
+  --periwinkle: #AFC3FF;
+  --lavender: #E4D5FF;
+  --white: #FFFFFF;
+  --ink: #28194f;
+  --muted-purple: #665b82;
+}
+
+html, body {
+  color: var(--ink);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7F3FF 18%, #E4D5FF 42%, #AFC3FF 72%, #FFFFFF 100%) fixed !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 82% 8%, #4EB0FF45 0, transparent 31%), radial-gradient(circle at 18% 88%, #7039FF24 0, transparent 34%);
+}
+
+.main-content { background: linear-gradient(135deg, #FFFFFFA8, #E4D5FF66 48%, #AFC3FF55) !important; }
+.sidebar { background: linear-gradient(165deg, #7039FF 0%, #6258F3 46%, #4EB0FF 100%) !important; box-shadow: 12px 0 34px #7039FF24 !important; }
+.brand { border-bottom-color: #FFFFFF38 !important; }
+.brand small, .sidebar nav a, .account-copy small, .mobile-logout { color: #F0ECFF !important; }
+.sidebar nav a:hover, .sidebar nav a.active { background: linear-gradient(90deg, #FFFFFF35, #AFC3FF30) !important; color: #FFFFFF !important; }
+.sidebar nav a.active { box-shadow: inset 3px 0 #FFFFFF !important; }
+.sidebar-footer { border-top-color: #FFFFFF38 !important; }
+.account-avatar { background: linear-gradient(135deg, #FFFFFF, #E4D5FF) !important; color: #7039FF !important; }
+.icon-button { background: #FFFFFF24 !important; }
+
+.card { background: linear-gradient(145deg, #FFFFFF 0%, #FFFFFFEE 58%, #E4D5FF88 100%) !important; border-color: #E4D5FF !important; box-shadow: 0 12px 32px #7039FF14 !important; }
+.page-header h1 { color: #4D22BA !important; background: linear-gradient(90deg, #7039FF, #4EB0FF); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.page-header p, .muted { color: var(--muted-purple) !important; }
+.button { border-color: #AFC3FF !important; color: #4C2B93 !important; background: linear-gradient(135deg, #FFFFFF, #E4D5FF80) !important; }
+.button:hover { border-color: #7039FF !important; box-shadow: 0 7px 18px #7039FF22 !important; }
+.button.primary, .button.gold, .primary-button { color: #FFFFFF !important; border-color: transparent !important; background: linear-gradient(135deg, #7039FF 0%, #4EB0FF 100%) !important; box-shadow: 0 8px 20px #7039FF30 !important; }
+.button.danger { color: #7039FF !important; border-color: #E4D5FF !important; background: #FFFFFF !important; }
+
+.field input, .field select, .field textarea, .search-box, .filter-bar select { border-color: #D8CCFF !important; background-color: #FFFFFF !important; color: var(--ink) !important; }
+.field input:focus, .field select:focus, .field textarea:focus, input:focus { border-color: #7039FF !important; box-shadow: 0 0 0 4px #AFC3FF55 !important; }
+.badge.completed { background: linear-gradient(135deg, #E4D5FF, #AFC3FF) !important; color: #4B239E !important; }
+.badge.awaiting-signature { background: linear-gradient(135deg, #FFFFFF, #E4D5FF) !important; color: #7039FF !important; }
+.badge.draft { background: #AFC3FF66 !important; color: #3B3180 !important; }
+.badge.cancelled { background: #E4D5FF !important; color: #7044A0 !important; }
+table th, .score-section h3, .account-head { background: linear-gradient(90deg, #E4D5FF99, #AFC3FF66) !important; color: #4D278F !important; }
+.score, .quality, .score-line b { color: #7039FF !important; }
+.score-row button.selected, .stepper button.active span, .stepper button.done span, .section-number, .section-title > span { background: linear-gradient(135deg, #7039FF, #4EB0FF) !important; color: #FFFFFF !important; border-color: transparent !important; }
+.notice, .form-message { background: linear-gradient(135deg, #E4D5FF, #AFC3FF80) !important; color: #3E2773 !important; border-color: #AFC3FF !important; }
+.admin-tabs button.active { color: #7039FF !important; border-color: #4EB0FF !important; }
+
+.login-page { background: linear-gradient(135deg, #FFFFFF 0%, #E4D5FF 52%, #AFC3FF 100%) !important; }
+.login-hero { background: linear-gradient(145deg, #7039FF 0%, #6956F5 48%, #4EB0FF 100%) !important; }
+.hero-glow { background: #E4D5FF55 !important; }
+.hero-content h1 em, .feature-row { color: #FFFFFF !important; }
+.login-card { background: #FFFFFFD9; border: 1px solid #FFFFFF; box-shadow: 0 24px 70px #7039FF30; border-radius: 24px; padding: 32px; backdrop-filter: blur(16px); }
+.login-heading span { color: #7039FF !important; }
+.login-heading h2 { color: #3C237A !important; }
+.login-heading p { color: #6D6385 !important; }
+.demo-note { background: linear-gradient(135deg, #FFFFFF, #E4D5FF) !important; border-color: #AFC3FF !important; color: #4B2A90 !important; }
+
+@media print {
+  body.exporting-evaluation, body.exporting-evaluation .main-content { background: #FFFFFF !important; }
+  body.exporting-evaluation .card, body.exporting-evaluation .info-grid > div { background: #FFFFFF !important; box-shadow: none !important; }
+  body.exporting-evaluation .page-header h1 { -webkit-text-fill-color: initial; color: #0B315F !important; }
+}

@@ -1,0 +1,60 @@
+<div class="print-letterhead" aria-hidden="true"><img src="assets/logo-sansai.png" alt=""><div><h1>แบบนิเทศการจัดการเรียนการสอน</h1><p>โรงเรียนสันทรายวิทยาคม</p></div></div>
+<header class="page-header">
+  <div><span class="eyebrow">แบบประเมินฉบับสมบูรณ์</span><h1>{{ record()?.id || 'กำลังโหลด...' }}</h1><p>เอกสารนี้อยู่ในโหมดอ่านอย่างเดียว ไม่สามารถแก้ไขข้อมูลได้</p></div>
+  <div class="page-actions export-actions">@if (record(); as item) {@if (auth.isAdmin()) { <button class="button primary" type="button" (click)="adminEdit(item)">แก้ไขทั้งหมด</button> } @else if (canEditOwn(item)) { <button class="button" type="button" (click)="editText(item)">แก้ไขข้อมูลทั่วไป</button><button class="button gold" type="button" (click)="requestScoreEdit(item)" [disabled]="item.scoreEditRequestStatus === 'pending'">{{ item.scoreEditRequestStatus === 'pending' ? 'รออนุมัติแก้คะแนน' : 'ขอแก้ไขคะแนน' }}</button> }}@if (auth.canViewSchoolwide()) { <button class="button pdf" type="button" (click)="exportPdf()">ส่งออก PDF</button><button class="button excel" type="button" (click)="exportExcel()">ส่งออก Excel</button> }<a class="button" routerLink="/evaluations">← กลับไปหน้ารายการ</a></div>
+</header>
+
+@if (loading()) { <section class="card state-box">กำลังโหลดรายละเอียด...</section> }
+@else if (error()) { <section class="card state-box error">{{ error() }}</section> }
+@else if (record(); as item) {
+  <section class="summary card">
+    <div><span>สถานะ</span><strong class="badge completed">เสร็จสมบูรณ์</strong></div>
+    @if (auth.canViewSchoolwide()) {
+    <div><span>คะแนนรวม</span><strong>{{ result().total }} / 125</strong></div>
+    <div><span>ร้อยละ</span><strong>{{ result().rawPercent.toFixed(2) }}%</strong></div>
+    <div><span>ระดับคุณภาพ</span><strong class="quality">{{ result().label }}</strong></div>
+    }
+  </section>
+
+  <section class="card detail-card">
+    <div class="section-title"><span>01</span><div><h2>ข้อมูลการนิเทศ</h2><p>ข้อมูลเอกสารและผู้เกี่ยวข้อง</p></div></div>
+    <div class="info-grid">
+      <div><span>ภาคเรียน / ปีการศึกษา</span><strong>ภาคเรียนที่ {{ item.term }} / {{ item.academicYear }}</strong></div>
+      <div><span>วันที่นิเทศ</span><strong>{{ dateText(item.date) }}</strong></div>
+      <div><span>เวลา</span><strong>{{ item.startTime }}–{{ item.endTime }} น.</strong></div>
+      <div><span>รายวิชา</span><strong>{{ item.subject }} <small>{{ item.subjectCode }}</small></strong></div>
+      <div><span>ชั้นเรียน</span><strong>{{ item.classroom }}</strong></div>
+      <div><span>หน่วยงานผู้จัดทำ</span><strong>{{ item.accountName }}</strong></div>
+      <div><span>ผู้นิเทศ</span><strong>{{ item.evaluatorName }}</strong><small>{{ item.evaluatorPosition }}</small></div>
+      <div><span>ผู้รับการนิเทศ</span><strong>{{ item.teacherName }}</strong><small>{{ item.teacherPosition }}</small></div>
+    </div>
+  </section>
+
+  @if (auth.canViewSchoolwide()) { <section class="card detail-card">
+    <div class="section-title"><span>02</span><div><h2>ผลการประเมินรายข้อ</h2><p>คะแนนระดับ 1–5 รวม 25 รายการ</p></div></div>
+    <div class="print-score-instructions"><strong>คำชี้แจง กรุณาเลือกช่องระดับคะแนน เพื่อแสดงผลการประเมิน<br>พฤติกรรมการสอนของครู</strong><p>เกณฑ์ระดับคะแนน 5 = ปฏิบัติได้ระดับดีมาก 4 = ปฏิบัติได้ระดับดี 3 = ปฏิบัติได้ระดับปานกลาง 2 = ปฏิบัติได้ระดับพอใช้ 1 = ปฏิบัติปรับปรุงแก้ไขได้ระดับปานกลาง</p></div>
+    @for (section of sections; track section) {
+      <div class="score-section"><h3>{{ section }}</h3>
+        @for (scoreItem of itemsFor(section); track scoreItem.id) {
+          <div class="score-line"><span><b>{{ scoreItem.id }}</b> {{ scoreItem.text }}</span><strong>{{ item.scores[scoreItem.id] || '-' }}</strong></div>
+        }
+      </div>
+    }
+  </section> }
+
+  <section class="card detail-card">
+    <div class="section-title"><span>03</span><div><h2>ข้อเสนอแนะ</h2><p>สรุปผลจากการนิเทศ</p></div></div>
+    <div class="feedback-grid"><div><span>จุดเด่น</span><p>{{ item.strengths || '-' }}</p></div><div><span>สิ่งที่ควรพัฒนา</span><p>{{ item.improvements || '-' }}</p></div><div class="wide"><span>ข้อเสนอแนะเพิ่มเติม</span><p>{{ item.additionalNotes || '-' }}</p></div></div>
+  </section>
+
+  <section class="card detail-card">
+    <div class="section-title"><span>04</span><div><h2>หลักฐานและลายมือชื่อ</h2><p>ข้อมูลประกอบของเอกสารฉบับสมบูรณ์</p></div></div>
+    @if (item.imageDataUrls?.length) { <div class="image-grid">@for (image of item.imageDataUrls; track image; let i = $index) { <figure><button class="image-open" type="button" (click)="selectedImage.set(image)" title="คลิกเพื่อขยาย"><img [src]="image" [alt]="item.imageNames[i] || 'ภาพประกอบการนิเทศ'"></button><figcaption>{{ item.imageNames[i] }}</figcaption></figure> }</div> }
+    @else { <p class="empty-note">ไม่มีภาพประกอบ</p> }
+    <div class="signature-grid">
+      <div><span>ลายมือชื่อผู้นิเทศ</span>@if (item.evaluatorSignatureDataUrl) { <img [src]="item.evaluatorSignatureDataUrl" alt="ลายมือชื่อผู้นิเทศ"> } @else { <p>ไม่มีข้อมูลลายมือชื่อ</p> }<strong>{{ item.evaluatorName }}</strong></div>
+      <div><span>ลายมือชื่อผู้รับการนิเทศ</span>@if (item.recipientSignatureDataUrl) { <img [src]="item.recipientSignatureDataUrl" alt="ลายมือชื่อผู้รับการนิเทศ"> } @else { <p>ไม่มีข้อมูลลายมือชื่อ</p> }<strong>{{ item.teacherName }}</strong></div>
+    </div>
+  </section>
+}
+@if (selectedImage(); as image) { <div class="image-modal" role="dialog" aria-modal="true" aria-label="ภาพประกอบขนาดเต็ม" (click)="selectedImage.set(null)"><button type="button" aria-label="ปิด" (click)="selectedImage.set(null)">×</button><img [src]="image" alt="ภาพประกอบขนาดเต็ม" (click)="$event.stopPropagation()"></div> }

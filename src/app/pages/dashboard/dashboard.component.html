@@ -1,0 +1,27 @@
+<header class="page-header">
+  <div><span class="eyebrow">ภาพรวม{{ period() }}</span><h1>สวัสดี, {{ auth.currentAccount()?.name }}</h1><p>ติดตามการนิเทศและผลการจัดการเรียนการสอนได้จากหน้านี้</p></div>
+  <div class="page-actions"><a class="button primary" routerLink="/evaluations/new">＋ สร้างแบบนิเทศใหม่</a></div>
+</header>
+<section class="stats-grid" [class.scores-hidden]="!auth.canViewSchoolwide()">
+  <article class="card stat"><div class="stat-icon navy">▤</div><div><span>แบบนิเทศทั้งหมด</span><strong>{{ visible().length }}</strong><small>รายการในระบบ</small></div></article>
+  <article class="card stat"><div class="stat-icon green">✓</div><div><span>เสร็จสมบูรณ์</span><strong>{{ completed().length }}</strong><small>ลงนามครบแล้ว</small></div></article>
+  <article class="card stat"><div class="stat-icon gold">⌛</div><div><span>กำลังดำเนินการ</span><strong>{{ visible().length - completed().length }}</strong><small>ฉบับร่างและรอลงนาม</small></div></article>
+  @if (auth.canViewSchoolwide()) { <article class="card stat"><div class="stat-icon blue">%</div><div><span>ร้อยละเฉลี่ย</span><strong>{{ average().toFixed(1) }}</strong><small>จากรายการที่สมบูรณ์</small></div></article> }
+</section>
+<section class="dashboard-grid" [class.scores-hidden]="!auth.canViewSchoolwide()">
+  <article class="card recent-card">
+    <div class="section-title"><div><h2>การนิเทศล่าสุด</h2><p>รายการที่มีการแก้ไขล่าสุด</p></div><a routerLink="/evaluations">ดูทั้งหมด →</a></div>
+    <div class="records">
+      @for (item of visible().slice(0, 5); track item.id) {
+        <div class="record"><div class="record-date"><strong>{{ day(item.date) }}</strong><span>{{ month(item.date) }}</span></div><div class="record-main"><strong>{{ item.teacherName }}</strong><span>{{ item.subject }} · {{ item.classroom }}</span></div><div class="record-score">@if (auth.canViewSchoolwide() && item.status !== 'draft') { <strong>{{ evaluations.calculate(item.scores).roundedPercent }}%</strong> }<span class="badge {{ item.status }}">{{ statusText(item.status) }}</span></div></div>
+      }
+    </div>
+  </article>
+  @if (auth.canViewSchoolwide()) { <article class="card quality-card">
+    <div class="section-title"><div><h2>ระดับคุณภาพ</h2><p>สรุปผลจากเอกสารที่สมบูรณ์</p></div></div>
+    <div class="quality-list">
+      @for (item of quality(); track item.label) { <div class="quality-row"><span>{{ item.label }}</span><div class="bar-track"><div class="bar" [style.width.%]="item.width"></div></div><strong>{{ item.count }}</strong></div> }
+    </div>
+    <div class="summary-callout"><span>ค่าเฉลี่ยภาพรวม</span><strong>{{ average().toFixed(2) }}%</strong><small>ระดับ {{ average() >= 91 ? 'ดีมาก' : average() >= 81 ? 'ดี' : average() >= 71 ? 'พอใช้' : average() >= 61 ? 'ควรปรับปรุง' : 'ไม่ผ่าน' }}</small></div>
+  </article> }
+</section>

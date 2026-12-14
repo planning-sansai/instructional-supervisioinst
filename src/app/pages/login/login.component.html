@@ -1,0 +1,23 @@
+<main class="login-page">
+  <section class="login-hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="school-pill">โรงเรียนสันทรายวิทยาคม</span>
+      <h1>ยกระดับการนิเทศ<br><em>ให้เป็นเรื่องง่าย</em></h1>
+      <p>บันทึก ประเมิน ลงนาม และสรุปผลการจัดการเรียนการสอนในระบบเดียว รองรับทุกอุปกรณ์</p>
+      <div class="feature-row"><span>✓ ประเมินเป็นขั้นตอน</span><span>✓ ลงนามออนไลน์</span><span>✓ รายงานพร้อมใช้</span></div>
+    </div>
+  </section>
+  <section class="login-panel">
+    <div class="login-card">
+      <img class="logo" src="assets/logo-sansai.png" alt="ตราโรงเรียนสันทรายวิทยาคม">
+      <div class="login-heading"><span>ยินดีต้อนรับ</span><h2>เข้าสู่ระบบนิเทศ</h2><p>Online Instructional Supervision System</p></div>
+      <form (ngSubmit)="submit()">
+        <label>ชื่อผู้ใช้<input name="username" [(ngModel)]="username" autocomplete="username" placeholder="เช่น science หรือ academic"></label>
+        <label>รหัสผ่าน<span class="password-field"><input name="password" [(ngModel)]="password" [type]="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="กรอกรหัสผ่าน"><button type="button" (click)="showPassword = !showPassword">{{ showPassword ? 'ซ่อน' : 'แสดง' }}</button></span></label>
+        @if (error()) { <p class="form-error">{{ error() }}</p> }
+        <button class="primary-button" type="submit" [disabled]="loading()">{{ loading() ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ' }}</button>
+      </form>
+    </div>
+  </section>
+</main>

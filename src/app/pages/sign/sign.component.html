@@ -1,0 +1,13 @@
+<main class="sign-page"><div class="sign-wrap">
+  <header><img src="assets/logo-sansai.png" alt="ตราโรงเรียน"><div><strong>โรงเรียนสันทรายวิทยาคม</strong><span>Online Instructional Supervision System</span></div></header>
+  @if (completed()) { <section class="card success"><div>✓</div><h1>ลงนามเรียบร้อยแล้ว</h1><p>ระบบบันทึกลายเซ็นของท่านแล้ว ลิงก์นี้ไม่สามารถใช้ลงนามซ้ำได้</p></section> }
+  @else if (loading()) { <section class="card success"><h1>กำลังตรวจสอบลิงก์</h1><p>กรุณารอสักครู่</p></section> }
+  @else if (record) {
+    <section class="card sign-card"><span class="secure-pill">🔒 หน้าลงนามสำหรับผู้รับการนิเทศ</span><h1>ลงลายเซ็นรับทราบการนิเทศ</h1><p class="intro">หน้านี้แสดงเฉพาะข้อมูลการนิเทศ โดยซ่อนคะแนน ผลประเมิน และข้อเสนอแนะ</p>
+      <div class="info-grid"><div><span>ผู้รับการนิเทศ</span><strong>{{ record.teacherName }}</strong></div><div><span>ผู้นิเทศ</span><strong>{{ record.evaluatorName }}</strong></div><div><span>รายวิชา</span><strong>{{ record.subject }} ({{ record.subjectCode }})</strong></div><div><span>ชั้นเรียน</span><strong>{{ record.classroom }}</strong></div><div><span>วันที่</span><strong>{{ record.date }}</strong></div><div><span>เวลา</span><strong>{{ record.startTime }}–{{ record.endTime }} น.</strong></div></div>
+      <div class="sign-area"><h2>ลายเซ็นผู้รับการนิเทศ</h2><p>ใช้นิ้ว เมาส์ หรือปากกาดิจิทัลลงชื่อในกรอบด้านล่าง</p><app-signature-pad (signed)="signed.set($event)" (signatureChange)="signatureData.set($event)" /></div>
+      <button class="submit-sign" type="button" [disabled]="!signed()" (click)="submit()">ยืนยันและบันทึกลายเซ็น</button>
+    </section>
+  } @else { <section class="card success"><h1>ไม่พบเอกสาร</h1><p>{{ error() || 'ลิงก์อาจถูกยกเลิกหรือมีการสร้างลิงก์ใหม่แล้ว' }}</p></section> }
+  <footer>ข้อมูลของท่านได้รับการปกป้องตามมาตรการของโรงเรียน</footer>
+</div></main>

@@ -1,0 +1,24 @@
+.required::after {
+  content: ' *';
+  color: #c62828;
+}
+
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+  border-color: #d92d20;
+  background: #fff4f2;
+  box-shadow: 0 0 0 3px #d92d2014;
+}
+
+.score-row.invalid {
+  background: #fff4f2;
+  box-shadow: inset 4px 0 #d92d20;
+}
+
+.signature-box.invalid {
+  border-color: #d92d20;
+  background: #fff8f7;
+  box-shadow: 0 0 0 3px #d92d2014;
+}
+.score-private-notice{display:grid;gap:6px;padding:18px;border:1px solid #cfc1ff;border-radius:12px;background:linear-gradient(135deg,#f7f3ff,#e9f4ff);color:#42217f}.score-private-notice span{line-height:1.55;color:#65577f;font-size:.9rem}

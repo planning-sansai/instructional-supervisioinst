@@ -1,0 +1,21 @@
+@if (auth.isSignedIn() && !publicSigning()) {
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" routerLink="/dashboard"><img src="assets/logo-sansai.png" alt="ตราโรงเรียนสันทรายวิทยาคม"><span><strong>ระบบนิเทศการจัดการเรียนการสอน</strong><small>Online Instructional Supervision System</small></span></a>
+      <nav aria-label="เมนูหลัก">
+        <a routerLink="/dashboard" routerLinkActive="active"><span>⌂</span> ภาพรวม</a>
+        <a routerLink="/evaluations/new" routerLinkActive="active"><span>＋</span> สร้างแบบนิเทศ</a>
+        <a routerLink="/evaluations" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"><span>▤</span> แบบนิเทศทั้งหมด</a>
+        @if (auth.isAdmin()) { <a routerLink="/admin" routerLinkActive="active"><span>⚙</span> จัดการระบบ</a> }
+        <a routerLink="/account-settings" routerLinkActive="active"><span>♙</span> ตั้งค่าบัญชีของฉัน</a>
+        <button class="mobile-logout" type="button" (click)="auth.logout()"><span>↪</span> ออกจากระบบ</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="account-avatar">{{ auth.currentAccount()?.name?.charAt(0) }}</div>
+        <div class="account-copy"><strong>{{ auth.currentAccount()?.name }}</strong><small>{{ auth.currentAccount()?.username }}</small></div>
+        <button class="icon-button" type="button" title="ออกจากระบบ" (click)="auth.logout()">↪</button>
+      </div>
+    </aside>
+    <main class="main-content"><router-outlet /></main>
+  </div>
+} @else { <router-outlet /> }
