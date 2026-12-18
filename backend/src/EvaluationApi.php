@@ -20,7 +20,7 @@ final class EvaluationApi
         $account = $this->requireAccount();
         $sql = 'SELECT e.*, a.username AS account_username, a.display_name AS account_name FROM evaluations e JOIN accounts a ON a.id = e.created_by';
         $params = [];
-        if ($account['role'] === 'teacher') {
+        if (!$this->canViewAllEvaluations($account)) {
             $sql .= ' WHERE e.created_by = :account_id';
             $params['account_id'] = $account['id'];
         }
@@ -489,13 +489,18 @@ final class EvaluationApi
     private function findAuthorized(string $documentNo, array $account): array
     {
         $row = $this->findByDocument($documentNo);
-        if ($account['role'] === 'teacher' && (int) $row['created_by'] !== (int) $account['id']) {
+        if (!$this->canViewAllEvaluations($account) && (int) $row['created_by'] !== (int) $account['id']) {
             Response::error('FORBIDDEN', 'ไม่มีสิทธิ์เข้าถึงเอกสารนี้', 403);
         }
         return $row;
     }
 
     /** @return array<string, mixed> */
+    private function canViewAllEvaluations(array $account): bool
+    {
+        return $account['role'] === 'admin';
+    }
+
     private function findByDocument(string $documentNo): array
     {
         $statement = $this->db->prepare('SELECT e.*, a.username AS account_username, a.display_name AS account_name FROM evaluations e JOIN accounts a ON a.id=e.created_by WHERE e.document_no=:document_no LIMIT 1');

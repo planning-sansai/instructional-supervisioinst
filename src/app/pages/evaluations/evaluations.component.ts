@@ -11,7 +11,7 @@ export class EvaluationsComponent {
   readonly records = computed(() => {
     const account = this.auth.currentAccount();
     const query = this.search().toLowerCase();
-    return this.evaluations.evaluations().filter(item => (this.auth.canViewSchoolwide() || item.account === account?.username) && (this.status() === 'all' || item.status === this.status()) && [item.teacherName, item.evaluatorName, item.subject, item.id].join(' ').toLowerCase().includes(query));
+    return this.evaluations.evaluations().filter(item => (this.auth.isAdmin() || item.account === account?.username) && (this.status() === 'all' || item.status === this.status()) && [item.teacherName, item.evaluatorName, item.subject, item.id].join(' ').toLowerCase().includes(query));
   });
   constructor(readonly auth: AuthService, readonly evaluations: EvaluationService) { void evaluations.load(); }
   statusText(status: string): string { return ({ completed: 'เสร็จสมบูรณ์', 'awaiting-signature': 'รอลงนาม', draft: 'ฉบับร่าง', cancelled: 'ยกเลิก' } as Record<string, string>)[status]; }

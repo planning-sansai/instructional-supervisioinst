@@ -8,7 +8,7 @@ export class DashboardComponent {
   readonly visible = computed(() => {
     const account = this.auth.currentAccount();
     const all = this.evaluations.evaluations();
-    return this.auth.canViewSchoolwide() ? all : all.filter(item => item.account === account?.username);
+    return this.auth.isAdmin() ? all : all.filter(item => item.account === account?.username);
   });
   readonly completed = computed(() => this.visible().filter(item => item.status === 'completed'));
   readonly period = computed(() => {
