@@ -1,0 +1,45 @@
+html nav.stepper { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; }
+.oiss-step-caption { display: none; }
+.oiss-review-step .signature-grid,
+.oiss-review-step .privacy-note,
+.oiss-signing-step .result-panel,
+.oiss-signing-step .review-grid,
+.oiss-signing-step .score-private-notice,
+.oiss-signing-step .sidebar,
+.oiss-signing-step .form-header .header-tools,
+.oiss-signing-step .form-footer button:first-child { display: none !important; }
+.oiss-signing-step .main-content { margin-left: 0 !important; }
+.oiss-signing-step .stepper button { pointer-events: none; }
+.oiss-signing-step .form-footer { bottom: env(safe-area-inset-bottom, 0px) !important; }
+.filter-bar .oiss-clear-filters { padding: 8px 12px; }
+.filter-bar .oiss-clear-filters[hidden] { display: none !important; }
+.mobile-list .oiss-secondary-action { background: transparent !important; box-shadow: none; color: #4e5570; }
+.desktop-table tbody td:first-child strong,
+.desktop-table .row-actions a,
+.desktop-table .row-actions button,
+.desktop-table .badge { white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .oiss-step-caption { display: block; margin: 8px 0; font-weight: 700; }
+  html nav.stepper {
+    display: grid !important;
+    overflow: visible !important;
+    margin-bottom: 14px !important;
+  }
+  html nav.stepper button { min-width: 0 !important; width: 100%; padding-inline: 0; }
+  html nav.stepper button small { display: none !important; }
+  html nav.stepper button span { width: 26px !important; height: 26px !important; font-size: .82rem; }
+  html nav.stepper button::before { top: 13px !important; }
+  html:not(.oiss-signing-step) .form-footer { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+@media (max-width: 600px) {
+  html .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html .stats-grid .stat { padding: 10px !important; gap: 6px !important; min-width: 0; }
+  .stats-grid .stat .stat-icon { width: 30px !important; height: 30px !important; flex-shrink: 0; }
+  .sign-card .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sign-card .info-grid > div { min-width: 0; padding: 8px !important; overflow-wrap: anywhere; }
+  .sign-card .info-grid > div:nth-child(3) { grid-column: 1 / -1; }
+  .sign-card .sign-area { margin-top: 14px !important; }
+  .sign-card .intro { margin-bottom: 12px !important; }
+}
